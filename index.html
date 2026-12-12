@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171922">
+  <title>Картина кодом</title>
+  <meta name="description" content="Генеративная мастерская: создавайте пейзажи на HTML Canvas, выбирайте палитры и техники рисования, сохраняйте и скачивайте картины.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">ГЕНЕРАТИВНАЯ МАСТЕРСКАЯ</p>
+        <h1>Картина кодом</h1>
+        <p class="lead">Программа строит пейзаж мазками: свет, рельеф, воду и атмосферную дымку.</p>
+      </div>
+      <button id="bTheme" class="icon-button" type="button" title="Сменить тему" aria-label="Сменить тему">◐</button>
+    </header>
+
+    <section class="gallery" aria-label="Сгенерированная картина">
+      <div class="frame">
+        <div class="canvas-box">
+          <canvas id="cv" width="1600" height="1000" role="img" aria-label="Пейзаж с озером, нарисованный программой"></canvas>
+          <div class="grain" aria-hidden="true"></div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="caption">
+          <span>Картина № <b class="mono" id="cSeed">0</b> · <span id="cPal"></span></span>
+          <span id="cStatus">Готовлю холст</span>
+          <span><b class="mono" id="cCount">0</b> мазков</span>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Настройки картины">
+        <button id="bNew" type="button">Случайная картина</button>
+        <label class="field">
+          <span>Номер картины</span>
+          <input id="iSeed" type="number" min="1" max="999999" step="1" value="1">
+        </label>
+        <label class="field">
+          <span>Палитра</span>
+          <select id="sPal"></select>
+        </label>
+        <label class="field">
+          <span>Материал</span>
+          <select id="sMedium">
+            <option value="auto">Любая техника</option>
+            <option value="paint" selected>Масляные краски</option>
+            <option value="pencil">Цветной карандаш</option>
+            <option value="marker">Фломастеры</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Пейзаж</span>
+          <select id="sScene">
+            <option value="auto">Случайный пейзаж</option>
+            <option value="lake" selected>Озеро</option>
+            <option value="sea">Море</option>
+            <option value="mountains">Горы</option>
+            <option value="field">Цветущий луг</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Качество</span>
+          <select id="sSpeed">
+            <option value="14">Эскиз</option>
+            <option value="45" selected>Студийное</option>
+            <option value="400">Музейное</option>
+            <option value="9000">Мгновенно</option>
+          </select>
+        </label>
+        <button id="bAgain" type="button" class="secondary">Нарисовать заново</button>
+        <button id="bSave" type="button" class="secondary">Сохранить</button>
+        <button id="bExport" type="button" class="export">Скачать PNG</button>
+      </div>
+      <section class="saved" id="saved" aria-label="Сохранённые картины"></section>
+
+      <details class="how">
+        <summary>Как создаётся картина</summary>
+        <ol>
+          <li>Облака и воздух формируются световыми градиентами.</li>
+          <li>Горные гряды получают слой за слоем атмосферную перспективу.</li>
+          <li>Берег, деревья и камыш используют детализированный процедурный шум.</li>
+          <li>Вода собирает отражение верхней части холста с дрожью волн.</li>
+          <li>Материал меняет технику: мазки краски, штриховку карандаша или плотный контур фломастером.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
